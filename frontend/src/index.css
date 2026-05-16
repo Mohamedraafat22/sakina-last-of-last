@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --color-sakina-dark: #091426;
+  --color-sakina-teal: #00a292;
+  --color-sakina-surface: #f7f9fb;
+  --color-sakina-light: #e2e8f0;
+}
+
+:root {
+  --sakina-teal: #00a292;
+  --sakina-navy: #091426;
+  --sakina-anim-speed: 1;
+  --sakina-stress-blur: 0px;
+}
+
+/* 🎨 SAKINA ADAPTIVE THEMES */
+
+/* 1. SERENE (Default) */
+[data-sakina-theme="serene"] {
+  --bg-primary: #f0f4f8;
+  --text-primary: #091426;
+  --accent: #00a292;
+}
+
+/* 2. FOCUS (High Performance) */
+[data-sakina-theme="focus"] {
+  --bg-primary: #050b1a;
+  --text-primary: #ffffff;
+  --accent: #6366f1;
+}
+
+/* 3. PANIC (Emergency) */
+[data-sakina-theme="panic"] {
+  --bg-primary: #450a0a;
+  --text-primary: #ffffff;
+  --accent: #ef4444;
+}
+
+/* 4. RECOVERY (Anti-Stress) */
+[data-sakina-theme="recovery"] {
+  --bg-primary: #f8fafc;
+  --text-primary: #1e293b;
+  --accent: #0d9488;
+}
+
+.sakina-os-root {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.complexity-low * {
+  box-shadow: none !important;
+  transition-duration: calc(500ms * var(--sakina-anim-speed)) !important;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f7f9fb;
+  color: #1e293b;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Premium Shadows */
+.shadow-sakina {
+  box-shadow: 0 10px 40px -10px rgba(9, 20, 38, 0.05);
+}
+
+.shadow-sakina-lg {
+  box-shadow: 0 20px 60px -15px rgba(9, 20, 38, 0.08);
+}
+
+/* Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(9, 20, 38, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient Text */
+.text-gradient-sakina {
+  background: linear-gradient(135deg, #091426 0%, #00a292 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 162, 146, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 162, 146, 0.4);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 10s ease infinite;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.1); opacity: 0; border-width: 10px; }
+  50% { opacity: 0.3; border-width: 2px; }
+  100% { transform: scale(2.5); opacity: 0; border-width: 0.1px; }
+}
+
+.animate-ripple {
+  animation: ripple 10s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+@keyframes deep-pulse {
+  0% { background-color: #050b1a; }
+  50% { background-color: #091a2e; }
+  100% { background-color: #050b1a; }
+}
+
+.animate-deep-pulse {
+  animation: deep-pulse 10s ease-in-out infinite;
+}
